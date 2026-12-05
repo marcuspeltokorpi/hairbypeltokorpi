@@ -6,3 +6,6 @@ desktop.ini
 # Hemligheter (t.ex. Instagram-token) får aldrig laddas upp
 .env
 *.token
+
+# Lokal guide (bara på datorn)
+GUIDE.md
