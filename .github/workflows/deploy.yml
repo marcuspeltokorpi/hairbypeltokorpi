@@ -1,0 +1,48 @@
+# Publicerar hemsidan på GitHub Pages.
+# Körs vid varje push, varje natt (hämtar nya Instagram-bilder via Behold) och för hand under "Actions".
+name: Publicera sidan
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 4 * * *" # 04:00 UTC = 05:00/06:00 svensk tid
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hämta Instagram-bilder
+        run: python3 tools/instagram.py
+
+      - name: Spara nya bilder i repot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images gallery-instagram.js 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Uppdatera Instagram-bilder"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

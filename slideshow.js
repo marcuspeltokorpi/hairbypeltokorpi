@@ -8,14 +8,16 @@
 // =====================================================================
 (function () {
   const root = document.querySelector("[data-slideshow]");
-  const config = window.SALON_GALLERY;
-  if (!root || !config || !config.images.length) {
+  const config = window.SALON_GALLERY || {};
+  // Instagram-bilder (hämtas automatiskt via Behold) används i första hand, annars listan i gallery.js
+  const instagram = config.useInstagram === false ? [] : window.SALON_GALLERY_INSTAGRAM || [];
+  const images = instagram.length ? instagram : config.images || [];
+  if (!root || !images.length) {
     root?.closest("section")?.setAttribute("hidden", "");
     return;
   }
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const images = config.images;
 
   root.innerHTML = `
     <div class="ss-track" tabindex="0" aria-roledescription="bildspel" aria-label="Bildgalleri"></div>
@@ -48,13 +50,25 @@
     // Saknas filen visas en platshållare så att layouten håller
     el.addEventListener("error", () => {
       slide.classList.add("is-missing");
-      el.remove();
+      (el.closest(".ss-link") || el).remove();
       const ph = document.createElement("div");
       ph.className = "ss-placeholder";
       ph.textContent = img.src.split("/").pop();
       slide.prepend(ph);
     });
-    slide.appendChild(el);
+    if (img.href) {
+      // Bilden länkar till inlägget på Instagram
+      const link = document.createElement("a");
+      link.href = img.href;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.className = "ss-link";
+      link.setAttribute("aria-label", `${img.alt || "Bild"} – öppna på Instagram`);
+      link.appendChild(el);
+      slide.appendChild(link);
+    } else {
+      slide.appendChild(el);
+    }
     if (img.caption) {
       const cap = document.createElement("figcaption");
       cap.textContent = img.caption;

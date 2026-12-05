@@ -1,11 +1,14 @@
 // =====================================================================
-//  BILDSPEL – välj bilderna här
+//  BILDSPEL – inställningar
+//  Bilderna hämtas automatiskt från Instagram (gallery-instagram.js).
+//  Listan "images" nedan används bara om Instagram-bilderna saknas.
 //  1. Lägg bildfilerna i mappen "images" (jpg, png eller webp).
 //  2. Lägg till en rad per bild nedan. Ordningen här = ordningen i bildspelet.
 //  Tips: stående bilder (t.ex. 1080 × 1350, samma format som Instagram) blir snyggast.
 //        Håll varje fil under ca 300 KB så laddar sidan snabbt.
 // =====================================================================
 window.SALON_GALLERY = {
+  useInstagram: true, // hämta bilderna från Instagram (via Behold) när det är uppsatt
   autoplay: true,   // byt bild automatiskt (pausas när man interagerar)
   interval: 5000,   // millisekunder mellan bildbyten
 
