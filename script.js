@@ -53,6 +53,15 @@
   });
   if (categories.length) showCategory(0);
 
+  // Porträtt: visa monogrammet om bilden saknas
+  const portrait = document.querySelector(".hero-portrait");
+  const portraitImg = portrait?.querySelector("img");
+  if (portraitImg) {
+    const noPhoto = () => portrait.classList.add("no-photo");
+    portraitImg.addEventListener("error", noPhoto);
+    if (portraitImg.complete && !portraitImg.naturalWidth) noPhoto();
+  }
+
   // Google-recensioner
   const r = window.SALON_REVIEWS;
   if (r) {
@@ -76,6 +85,10 @@
     const bokadirekt = bd ? bd.reviews.map((rev) => ({ ...rev, source: "Bokadirekt" })) : [];
     // 4 från Google (oftast längre) + 8 från Bokadirekt, sedan blandat
     const picked = shuffle([...shuffle(google).slice(0, 4), ...shuffle(bokadirekt).slice(0, 8)]);
+
+    // Totalt antal omdömen i hero (Google + Bokadirekt, avrundat nedåt till tiotal)
+    const heroCount = document.querySelector("[data-hero-count]");
+    if (heroCount) heroCount.textContent = `${Math.floor((r.count + (bd ? bd.count : 0)) / 10) * 10}+`;
 
     if (bd) {
       const bdLink = document.querySelector("[data-bokadirekt]");

@@ -52,8 +52,17 @@ a, button { touch-action: manipulation; }
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 1px 0 var(--line);
 }
-.logo { font-family: var(--serif); font-size: 1.5rem; text-decoration: none; letter-spacing: -0.01em; }
-.logo span, h1 span { font-style: italic; color: var(--accent); }
+/* Logga: staplat ordmärke */
+.logo { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--ink); }
+.logo-text { display: flex; flex-direction: column; line-height: 1; }
+.logo-top {
+  font-family: var(--sans); font-size: .56rem; font-weight: 400; letter-spacing: .42em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: .3rem;
+}
+.logo-name {
+  font-family: var(--serif); font-size: 1.12rem; font-weight: 500; letter-spacing: .22em;
+  text-transform: uppercase; margin-right: -.22em; /* kompenserar spärrningen på sista bokstaven */
+}
 .nav nav { display: flex; gap: 1.75rem; align-items: center; }
 .nav nav a:not(.btn) {
   text-decoration: none; font-size: .9rem; letter-spacing: .05em; color: var(--muted);
@@ -73,21 +82,70 @@ a, button { touch-action: manipulation; }
 
 /* Hero – svh så att inget skärs av bakom mobilens adressfält */
 .hero {
-  min-height: 82vh;
-  min-height: 82svh;
-  display: grid; place-items: center; text-align: center; padding: 4rem 5vw;
+  min-height: 86vh;
+  min-height: 86svh;
+  display: grid; align-items: center; padding: 4rem 5vw;
   background:
-    radial-gradient(ellipse at 20% 20%, rgba(166,124,91,.18), transparent 60%),
-    radial-gradient(ellipse at 80% 80%, rgba(166,124,91,.12), transparent 55%),
+    radial-gradient(ellipse at 15% 20%, rgba(166,124,91,.16), transparent 60%),
+    radial-gradient(ellipse at 85% 85%, rgba(166,124,91,.12), transparent 55%),
     var(--bg);
 }
+.hero-inner {
+  width: 100%; max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.1fr .9fr; gap: 5rem; align-items: center;
+}
 .eyebrow { font-family: var(--sans); font-weight: 400; text-transform: uppercase; letter-spacing: .3em; font-size: .75rem; color: var(--accent); margin-bottom: 1rem; }
-.hero h1 { font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 400; letter-spacing: -0.03em; }
-.lead { font-size: 1.15rem; color: var(--muted); margin: 1.25rem auto 2.5rem; max-width: 32rem; }
-.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.hero-title { font-weight: 400; line-height: .95; }
+.hero-title-top {
+  display: block; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--muted); letter-spacing: -0.01em; margin-bottom: .35rem;
+}
+.hero-title-top em { color: var(--accent); }
+.hero-title-name { display: block; font-size: clamp(3.2rem, 7.5vw, 6rem); letter-spacing: -0.03em; }
+
+.lead { font-size: 1.1rem; color: var(--muted); margin: 1.5rem 0 2.25rem; max-width: 30rem; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-rating {
+  display: inline-flex; align-items: center; gap: .75rem; margin-top: 2rem;
+  font-size: .85rem; color: var(--muted); text-decoration: none; transition: color 150ms ease;
+}
+.hero-rating strong { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Porträtt i bågformad ram, med en tunn förskjuten kontur bakom */
+.hero-portrait { --portrait-focus: 50% 8%; --portrait-zoom: 1.14; position: relative; margin: 0; justify-self: end; width: 100%; max-width: 400px; }
+.hero-portrait::before {
+  content: ""; position: absolute; inset: 0; transform: translate(16px, 16px); /* förskjuten kontur */
+  border-radius: 999px 999px 0 0; box-shadow: inset 0 0 0 1px rgba(166,124,91,.45);
+}
+.portrait-frame {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px 0 0;
+  background:
+    radial-gradient(ellipse at 30% 25%, rgba(166,124,91,.28), transparent 60%),
+    radial-gradient(ellipse at 75% 85%, rgba(166,124,91,.18), transparent 55%),
+    var(--bg-alt);
+  box-shadow: 0 30px 60px -30px rgba(31,27,24,.35);
+}
+.portrait-frame img {
+  position: relative; z-index: 1; width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: var(--portrait-focus, 50% 30%);
+  /* Justera utsnittet: --portrait-zoom förstorar, --portrait-focus väljer vilken punkt som hålls kvar */
+  transform: scale(var(--portrait-zoom, 1)); transform-origin: var(--portrait-focus, 50% 30%);
+}
+.portrait-fallback {
+  position: absolute; inset: 0; margin: auto; width: 34%; height: 34%; color: rgba(166,124,91,.7);
+}
+.hero-portrait.no-photo .portrait-frame img { display: none; }
+.portrait-card {
+  position: absolute; left: -1.5rem; bottom: -1.25rem; z-index: 2;
+  display: flex; flex-direction: column; gap: .15rem; padding: .9rem 1.3rem;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  box-shadow: var(--ring);
+}
+.portrait-name { font-family: var(--serif); font-size: 1.35rem; line-height: 1.1; }
+.portrait-role { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
 
 /* Hero-entré: den enda entréanimationen på sidan (ses en gång per besök).
-   Rubriken leder, text och knappar följer med kortare rörelse, etiketten tonar bara in. */
+   Rubriken leder, porträttet följer nästan samtidigt, text och knappar efter. Etiketter tonar bara. */
 @keyframes rise {
   from { opacity: 0; transform: translateY(var(--rise, 12px)); }
 }
@@ -95,9 +153,12 @@ a, button { touch-action: manipulation; }
   from { opacity: 0; }
 }
 .hero .eyebrow { animation: fade 500ms ease both; }
-.hero h1 { --rise: 14px; animation: rise 700ms var(--ease-out) both; }
-.hero .lead { --rise: 10px; animation: rise 600ms var(--ease-out) 110ms both; }
+.hero-title { --rise: 14px; animation: rise 700ms var(--ease-out) both; }
+.hero-portrait { --rise: 18px; animation: rise 900ms var(--ease-out) 60ms both; }
+.hero .lead { --rise: 10px; animation: rise 600ms var(--ease-out) 120ms both; }
 .hero-actions { --rise: 6px; animation: rise 600ms var(--ease-out) 190ms both; }
+.hero-rating { animation: fade 500ms ease 280ms both; }
+.portrait-card { animation: fade 500ms ease 350ms both; }
 
 /* Sektioner – ingen scroll-animation, innehållet ska finnas där direkt */
 .section { padding: 6rem 5vw; max-width: 1200px; margin: 0 auto; text-align: center; }
@@ -247,6 +308,7 @@ a, button { touch-action: manipulation; }
   .tabs button:not([aria-selected="true"]):hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
   .insta-card:hover { background: var(--ink); color: #fff; }
   .rating-link:hover { color: var(--ink); }
+  .hero-rating:hover { color: var(--ink); }
   .review-more:hover { color: var(--ink); }
   .carousel-btn:not(:disabled):hover { background: var(--ink); color: #fff; }
 }
@@ -258,8 +320,13 @@ a, button { touch-action: manipulation; }
 section[id] { scroll-margin-top: 4.5rem; }
 .btn { white-space: nowrap; }
 
-/* Surfplatta: menyn får mindre luft */
+/* Surfplatta: menyn får mindre luft, hero blir en kolumn */
 @media (max-width: 960px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+  .hero-text { order: 2; }
+  .hero-portrait { order: 1; justify-self: center; max-width: 300px; }
+  .lead { margin-inline: auto; }
+  .hero-actions { justify-content: center; }
   .nav nav { gap: 1.1rem; }
   .nav nav a:not(.btn) { font-size: .8rem; letter-spacing: .03em; }
 }
@@ -275,6 +342,12 @@ section[id] { scroll-margin-top: 4.5rem; }
   .nav nav::-webkit-scrollbar { display: none; }
   .nav nav a:not(.btn) { display: block; white-space: nowrap; padding: .35rem 0; font-size: .78rem; }
   .nav nav .btn { display: none; }
+  .logo-name { font-size: 1rem; }
+  .hero { padding-top: 2.5rem; padding-bottom: 6rem; }
+  .hero-portrait { max-width: 230px; }
+  .hero-portrait::before { transform: translate(10px, 10px); }
+  .portrait-card { left: -1rem; bottom: -1rem; padding: .65rem 1rem; }
+  .portrait-name { font-size: 1.15rem; }
   section[id] { scroll-margin-top: 6rem; }
 
   .section { padding: 4rem 6vw; }
@@ -318,6 +391,6 @@ section[id] { scroll-margin-top: 4.5rem; }
 /* Reducerad rörelse: behåll toningen, ta bort förflyttningen */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero h1, .hero .lead, .hero-actions { animation: fade 300ms ease both; }
+  .hero-title, .hero-portrait, .hero .lead, .hero-actions { animation: fade 300ms ease both; }
   .btn:active, .tabs button:active, .insta-card:active, .sticky-book:active, .carousel-btn:active { transform: none; }
 }

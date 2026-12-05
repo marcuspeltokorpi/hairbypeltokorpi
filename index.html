@@ -7,6 +7,7 @@
   <meta name="color-scheme" content="light" />
   <title>Hair by Peltokorpi – Frisör | Boka tid online</title>
   <meta name="description" content="Hair by Peltokorpi – klippning, färg och styling. Boka din tid direkt online." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -21,8 +22,22 @@
 </head>
 <body>
 
+  <!-- Monogram: tunn ring med ett kursivt p -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="monogram" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1" />
+      <text x="24.6" y="30.2" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif"
+            font-style="italic" font-weight="500" font-size="26" fill="currentColor">p</text>
+    </symbol>
+  </svg>
+
   <header class="nav">
-    <a href="#top" class="logo">hair<span>by</span>peltokorpi</a>
+    <a href="#top" class="logo" aria-label="Hair by Peltokorpi – till toppen">
+      <span class="logo-text">
+        <span class="logo-top">Hair by</span>
+        <span class="logo-name">Peltokorpi</span>
+      </span>
+    </a>
     <nav>
       <a href="#tjanster">Tjänster</a>
       <a href="#recensioner">Omdömen</a>
@@ -36,13 +51,33 @@
   <main id="top">
     <section class="hero">
       <div class="hero-inner">
-        <p class="eyebrow">Frisör</p>
-        <h1>hair<span>by</span>peltokorpi</h1>
-        <p class="lead">Klippning, färg och styling med omsorg om detaljerna.</p>
-        <div class="hero-actions">
-          <a href="#" class="btn" data-book>Boka tid</a>
-          <a href="#tjanster" class="btn btn-ghost">Se tjänster</a>
+        <div class="hero-text">
+          <p class="eyebrow">Frisör i Falun</p>
+          <h1 class="hero-title">
+            <span class="hero-title-top">Hair <em>by</em></span>
+            <span class="hero-title-name">Peltokorpi</span>
+          </h1>
+          <p class="lead">Klippning, färg och extensions hos Johanna – med omsorg om både resultatet och hårets kvalitet.</p>
+          <div class="hero-actions">
+            <a href="#" class="btn" data-book>Boka tid</a>
+            <a href="#tjanster" class="btn btn-ghost">Se tjänster</a>
+          </div>
+          <a href="#recensioner" class="hero-rating">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span><strong>5,0</strong> på Google · <span data-hero-count>190+</span> omdömen</span>
+          </a>
         </div>
+
+        <figure class="hero-portrait">
+          <div class="portrait-frame">
+            <img src="images/johanna.jpg?v=2" alt="Johanna, frisör på Hair by Peltokorpi" width="800" height="1000" fetchpriority="high" />
+            <svg class="portrait-fallback" aria-hidden="true"><use href="#monogram" /></svg>
+          </div>
+          <figcaption class="portrait-card">
+            <span class="portrait-name">Johanna</span>
+            <span class="portrait-role">Frisör</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -131,7 +166,7 @@
   <a href="#" class="sticky-book" data-book>Boka tid</a>
 
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=10"></script>
   <script src="slideshow.js?v=9"></script>
 </body>
 </html>

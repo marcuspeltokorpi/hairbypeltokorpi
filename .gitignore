@@ -9,3 +9,8 @@ desktop.ini
 
 # Lokal guide (bara på datorn)
 GUIDE.md
+
+# Sparad Instagram-sida (ska inte laddas upp)
+images/image1.html
+images/image1_files/
+images/*.mhtml
