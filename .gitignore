@@ -1,0 +1,8 @@
+# Systemfiler
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Hemligheter (t.ex. Instagram-token) får aldrig laddas upp
+.env
+*.token
