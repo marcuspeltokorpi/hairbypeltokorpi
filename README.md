@@ -51,8 +51,15 @@ git push -u origin main
    `https://DITT-ANVÄNDARNAMN.github.io/hairbypeltokorpi/`
 
 ### 4. Uppdatera sidan senare
-Ändra filen direkt på GitHub (pennikonen) eller ladda upp den nya versionen på samma sätt.
-Sidan uppdateras automatiskt inom någon minut.
+Projektmappen på datorn är kopplad till GitHub. Efter en ändring, kör i projektmappen:
+```bash
+git add .
+git commit -m "Kort beskrivning av ändringen"
+git push
+```
+Sidan uppdateras automatiskt inom 1–2 minuter. Ändrat CSS/JS? Höj `?v=`-numret i `index.html` först.
+
+Har du ändrat något direkt på github.com? Hämta hem det först med `git pull`.
 
 ## Egen domän (senare)
 1. Köp domänen (t.ex. `hairbypeltokorpi.se`) hos en registrar.
