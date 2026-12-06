@@ -15,12 +15,12 @@ window.SALON = {
   address: "Kvarnbergsvägen 2J, 791 50 Falun",
   addressNote: "Hos Mn Beauty Academy",
   phone: "",
-  email: "",
+  email: "hairbypeltokorpi@gmail.com",
 
   // Öppettider – kontrollera mot Bokadirekt
   openingHours: [
-    ["Mån–Tor", "08:30–17:30"],
-    ["Fre", "08:30–16:00"],
+    ["Mån–Tor", "08:00–17:30"],
+    ["Fre", "08:00–16:00"],
     ["Lör–Sön", "Stängt"],
   ],
 };
