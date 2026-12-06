@@ -112,7 +112,7 @@ a, button { touch-action: manipulation; }
 .hero-rating strong { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
 
 /* Porträtt i bågformad ram, med en tunn förskjuten kontur bakom */
-.hero-portrait { --portrait-focus: 50% 8%; --portrait-zoom: 1.14; position: relative; margin: 0; justify-self: end; width: 100%; max-width: 400px; }
+.hero-portrait { --portrait-focus: 68% 0%; --portrait-zoom: 1; position: relative; margin: 0; justify-self: end; width: 100%; max-width: 400px; }
 .hero-portrait::before {
   content: ""; position: absolute; inset: 0; transform: translate(16px, 16px); /* förskjuten kontur */
   border-radius: 999px 999px 0 0; box-shadow: inset 0 0 0 1px rgba(166,124,91,.45);
