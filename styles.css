@@ -52,17 +52,9 @@ a, button { touch-action: manipulation; }
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 1px 0 var(--line);
 }
-/* Logga: staplat ordmärke */
-.logo { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--ink); }
-.logo-text { display: flex; flex-direction: column; line-height: 1; }
-.logo-top {
-  font-family: var(--sans); font-size: .56rem; font-weight: 400; letter-spacing: .42em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: .3rem;
-}
-.logo-name {
-  font-family: var(--serif); font-size: 1.12rem; font-weight: 500; letter-spacing: .22em;
-  text-transform: uppercase; margin-right: -.22em; /* kompenserar spärrningen på sista bokstaven */
-}
+/* Logga (images/peltokorpi-main-ink.svg) */
+.logo { display: inline-flex; align-items: center; text-decoration: none; }
+.logo-img { display: block; height: 2.6rem; width: auto; }
 .nav nav { display: flex; gap: 1.75rem; align-items: center; }
 .nav nav a:not(.btn) {
   text-decoration: none; font-size: .9rem; letter-spacing: .05em; color: var(--muted);
@@ -96,12 +88,14 @@ a, button { touch-action: manipulation; }
 }
 .eyebrow { font-family: var(--sans); font-weight: 400; text-transform: uppercase; letter-spacing: .3em; font-size: .75rem; color: var(--accent); margin-bottom: 1rem; }
 
-.hero-title { font-weight: 400; line-height: .95; }
-.hero-title-top {
-  display: block; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--muted); letter-spacing: -0.01em; margin-bottom: .35rem;
-}
-.hero-title-top em { color: var(--accent); }
-.hero-title-name { display: block; font-size: clamp(3.2rem, 7.5vw, 6rem); letter-spacing: -0.03em; }
+/* Hero-titeln: SVG-loggan syns, osynlig text ligger ovanpå så att den går att markera och kopiera */
+.hero-title { position: relative; container-type: inline-size; width: clamp(16rem, 36vw, 30rem); margin: 0; line-height: 0; }
+.hero-title-img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.hero-title-text { position: absolute; inset: 0; color: transparent; font-family: var(--serif); font-weight: 400; line-height: 1; }
+.hero-title-text > span { position: absolute; white-space: pre; }
+.hero-title-text ::selection { color: transparent; background: rgba(176, 132, 104, .28); }
+.hero-title-script { left: 6%; top: 0; font-size: 16cqw; font-style: italic; }
+.hero-title-caps { left: 1%; bottom: -3%; font-size: 13.4cqw; letter-spacing: .32em; }
 
 .lead { font-size: 1.1rem; color: var(--muted); margin: 1.5rem 0 2.25rem; max-width: 30rem; }
 .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
@@ -323,6 +317,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 /* Surfplatta: menyn får mindre luft, hero blir en kolumn */
 @media (max-width: 960px) {
   .hero-inner { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+  .hero-title { margin-inline: auto; }
   .hero-text { order: 2; }
   .hero-portrait { order: 1; justify-self: center; max-width: 300px; }
   .lead { margin-inline: auto; }
@@ -342,7 +337,7 @@ section[id] { scroll-margin-top: 4.5rem; }
   .nav nav::-webkit-scrollbar { display: none; }
   .nav nav a:not(.btn) { display: block; white-space: nowrap; padding: .35rem 0; font-size: .78rem; }
   .nav nav .btn { display: none; }
-  .logo-name { font-size: 1rem; }
+  .logo-img { height: 2.1rem; }
   .hero { padding-top: 2.5rem; padding-bottom: 6rem; }
   .hero-portrait { max-width: 230px; }
   .hero-portrait::before { transform: translate(10px, 10px); }
