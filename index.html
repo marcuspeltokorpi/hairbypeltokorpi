@@ -44,16 +44,16 @@
     ]
   }
   </script>
-  <link rel="icon" href="favicon.ico" sizes="48x48" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest" />
+  <link rel="icon" href="favicon.ico?v=2" sizes="48x48" />
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="site.webmanifest?v=2" />
   <!-- Besöksstatistik (Vercel Web Analytics, utan cookies) -->
   <script defer src="/_vercel/insights/script.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=30" />
   <link rel="stylesheet" href="slideshow.css?v=20" />
   <script src="config.js?v=21"></script>
   <script src="services.js?v=20"></script>
@@ -64,18 +64,14 @@
 </head>
 <body>
 
-  <!-- Monogram: tunn ring med ett kursivt p -->
+  <!-- Monogrammet HBP (visas om porträttet saknas) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="monogram" viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1" />
-      <text x="24.6" y="30.2" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif"
-            font-style="italic" font-weight="500" font-size="26" fill="currentColor">p</text>
-    </symbol>
+    <symbol id="monogram" viewBox="0 0 504 688"><image href="images/hbp-monogram.svg" width="504" height="688" /></symbol>
   </svg>
 
   <header class="nav">
     <a href="#top" class="logo" aria-label="Hair by Peltokorpi – till toppen">
-      <img class="logo-img" src="images/peltokorpi-main-ink.svg" alt="" width="925" height="248" />
+      <img class="logo-img" src="images/hbp-monogram.svg" alt="" width="504" height="688" />
     </a>
     <nav>
       <a href="#tjanster">Tjänster</a>
@@ -112,10 +108,6 @@
             <img src="images/be655436-22f8-4776-a1d8-e085347a2d3e.jpg" alt="Johanna, frisör på Hair by Peltokorpi" width="1284" height="1907" fetchpriority="high" />
             <svg class="portrait-fallback" aria-hidden="true"><use href="#monogram" /></svg>
           </div>
-          <figcaption class="portrait-card">
-            <span class="portrait-name">Johanna</span>
-            <span class="portrait-role">Frisör</span>
-          </figcaption>
         </figure>
       </div>
     </section>

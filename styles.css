@@ -46,15 +46,15 @@ a, button { touch-action: manipulation; }
 .nav {
   position: sticky; top: 0; z-index: 10;
   display: flex; justify-content: space-between; align-items: center;
-  padding: 1rem 5vw;
-  padding-top: max(1rem, env(safe-area-inset-top, 0px));
+  padding: .7rem 5vw;
+  padding-top: max(.7rem, env(safe-area-inset-top, 0px));
   background: rgba(250, 247, 243, .92);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 1px 0 var(--line);
 }
-/* Logga (images/peltokorpi-main-ink.svg) */
+/* Monogram i menyn (images/hbp-monogram.svg) */
 .logo { display: inline-flex; align-items: center; text-decoration: none; }
-.logo-img { display: block; height: 2.6rem; width: auto; }
+.logo-img { display: block; height: 3.4rem; width: auto; }
 .nav nav { display: flex; gap: 1.75rem; align-items: center; }
 .nav nav a:not(.btn) {
   text-decoration: none; font-size: .9rem; letter-spacing: .05em; color: var(--muted);
@@ -129,14 +129,6 @@ a, button { touch-action: manipulation; }
   position: absolute; inset: 0; margin: auto; width: 34%; height: 34%; color: rgba(166,124,91,.7);
 }
 .hero-portrait.no-photo .portrait-frame img { display: none; }
-.portrait-card {
-  position: absolute; left: -1.5rem; bottom: -1.25rem; z-index: 2;
-  display: flex; flex-direction: column; gap: .15rem; padding: .9rem 1.3rem;
-  background: rgba(255,255,255,.92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  box-shadow: var(--ring);
-}
-.portrait-name { font-family: var(--serif); font-size: 1.35rem; line-height: 1.1; }
-.portrait-role { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
 
 /* Hero-entré: den enda entréanimationen på sidan (ses en gång per besök).
    Rubriken leder, porträttet följer nästan samtidigt, text och knappar efter. Etiketter tonar bara. */
@@ -152,7 +144,6 @@ a, button { touch-action: manipulation; }
 .hero .lead { --rise: 10px; animation: rise 600ms var(--ease-out) 120ms both; }
 .hero-actions { --rise: 6px; animation: rise 600ms var(--ease-out) 190ms both; }
 .hero-rating { animation: fade 500ms ease 280ms both; }
-.portrait-card { animation: fade 500ms ease 350ms both; }
 
 /* Sektioner – ingen scroll-animation, innehållet ska finnas där direkt */
 .section { padding: 6rem 5vw; max-width: 1200px; margin: 0 auto; text-align: center; }
@@ -337,12 +328,10 @@ section[id] { scroll-margin-top: 4.5rem; }
   .nav nav::-webkit-scrollbar { display: none; }
   .nav nav a:not(.btn) { display: block; white-space: nowrap; padding: .35rem 0; font-size: .78rem; }
   .nav nav .btn { display: none; }
-  .logo-img { height: 2.1rem; }
+  .logo-img { height: 2.75rem; }
   .hero { padding-top: 2.5rem; padding-bottom: 6rem; }
   .hero-portrait { max-width: 230px; }
   .hero-portrait::before { transform: translate(10px, 10px); }
-  .portrait-card { left: -1rem; bottom: -1rem; padding: .65rem 1rem; }
-  .portrait-name { font-size: 1.15rem; }
   section[id] { scroll-margin-top: 6rem; }
 
   .section { padding: 4rem 6vw; }
