@@ -13,7 +13,7 @@ window.SALON = {
 
   // Kontaktuppgifter (tomma fält döljs på sidan)
   address: "Kvarnbergsvägen 2J, 791 50 Falun",
-  addressNote: "Hos Mn Beauty Academy",
+  addressNote: "Mn Beauty Academy",
   phone: "",
   email: "hairbypeltokorpi@gmail.com",
 
